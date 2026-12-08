@@ -10,7 +10,6 @@
 		A11420261114000000000005 /* StatusItemLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11420261114000000000001 /* StatusItemLifecycleTests.swift */; };
 		A11420261114000000000004 /* StatusItemLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11420261114000000000000 /* StatusItemLifecycle.swift */; };
 		A11420261114000000000003 /* StatusItemLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11420261114000000000000 /* StatusItemLifecycle.swift */; };
-		A11320261113000000000012 /* LateReminderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11320261113000000000002 /* LateReminderTests.swift */; };
 		A11320261113000000000021 /* LateReminderPopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11320261113000000000001 /* LateReminderPopover.swift */; };
 		A11320261113000000000011 /* LateReminderPopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11320261113000000000001 /* LateReminderPopover.swift */; };
 		A11320261113000000000020 /* LateReminderExperiment.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11320261113000000000000 /* LateReminderExperiment.swift */; };
@@ -26,7 +25,6 @@
 		A01520261115000000000001 /* Day1WelcomeLetterPopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA001000000000000000002 /* Day1WelcomeLetterPopover.swift */; };
 		A01520261115000000000002 /* ProPromptHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA001000000000000000021 /* ProPromptHeader.swift */; };
 		A01920261019000000020001 /* ProPromptTestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01920261019000000010001 /* ProPromptTestSupport.swift */; };
-		A01920261019000000020000 /* ProPromptFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01920261019000000010000 /* ProPromptFlowTests.swift */; };
 		A01920261019000000000006 /* Day15HardGatePopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA001000000000000000006 /* Day15HardGatePopover.swift */; };
 		A01920261019000000000005 /* ProPromptWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA001000000000000000012 /* ProPromptWindow.swift */; };
 		A01920261019000000000004 /* ProPromptPopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA001000000000000000013 /* ProPromptPopover.swift */; };
@@ -186,7 +184,7 @@
 		5F1CE0010000000000000007 /* LicenseCookie.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1CE0000000000000000004 /* LicenseCookie.swift */; };
 		5F1CE0010000000000000008 /* LicenseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0A63012F82D97C00AE4C38 /* LicenseManager.swift */; };
 		5F1CE0010000000000000009 /* LicenseState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0A63022F82D97C00AE4C38 /* LicenseState.swift */; };
-		5F1CE001000000000000000A /* LicenseManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1CE0000000000000000005 /* LicenseManagerTests.swift */; };
+		5F1CE001000000000000000A /* RemoteLicenseClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1CE0000000000000000005 /* RemoteLicenseClientTests.swift */; };
 		5F1CE001000000000000000B /* RemoteLicenseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0A63002F82D97C00AE4C38 /* RemoteLicenseClient.swift */; };
 		5F1CE001000000000000000C /* MachineFingerprint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1CE0000000000000000006 /* MachineFingerprint.swift */; };
 		5F1CE001000000000000000D /* MachineFingerprint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1CE0000000000000000006 /* MachineFingerprint.swift */; };
@@ -527,7 +525,6 @@
 		A11420261114000000000002 /* StatusItemLifecycleSpecs.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = StatusItemLifecycleSpecs.md; sourceTree = "<group>"; };
 		A11420261114000000000001 /* StatusItemLifecycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemLifecycleTests.swift; sourceTree = "<group>"; };
 		A11420261114000000000000 /* StatusItemLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemLifecycle.swift; sourceTree = "<group>"; };
-		A11320261113000000000002 /* LateReminderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LateReminderTests.swift; sourceTree = "<group>"; };
 		A11320261113000000000001 /* LateReminderPopover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LateReminderPopover.swift; sourceTree = "<group>"; };
 		A11320261113000000000000 /* LateReminderExperiment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LateReminderExperiment.swift; sourceTree = "<group>"; };
 		AA6116000000000000000001 /* PermissionStartup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionStartup.swift; sourceTree = "<group>"; };
@@ -536,7 +533,6 @@
 		A02720261027000000000102 /* WindowFocusEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowFocusEvent.swift; sourceTree = "<group>"; };
 		A02720261027000000000101 /* WindowFocusEventTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowFocusEventTests.swift; sourceTree = "<group>"; };
 		A01920261019000000010001 /* ProPromptTestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = src/_test-support/ProPromptTestSupport.swift; sourceTree = SOURCE_ROOT; };
-		A01920261019000000010000 /* ProPromptFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = src/pro/ui/ProPromptFlowTests.swift; sourceTree = SOURCE_ROOT; };
 		F01700000000000000000001 /* IllustrationDrawer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IllustrationDrawer.swift; sourceTree = "<group>"; };
 		F01500000000000000000001 /* LocalizedIllustration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedIllustration.swift; sourceTree = "<group>"; };
 		F01500000000000000000002 /* LocalizedIllustrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedIllustrationTests.swift; sourceTree = "<group>"; };
@@ -654,7 +650,7 @@
 		5F1CE0000000000000000002 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		5F1CE0000000000000000003 /* LicenseAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LicenseAPI.swift; sourceTree = "<group>"; };
 		5F1CE0000000000000000004 /* LicenseCookie.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LicenseCookie.swift; sourceTree = "<group>"; };
-		5F1CE0000000000000000005 /* LicenseManagerTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LicenseManagerTests.swift; sourceTree = "<group>"; };
+		5F1CE0000000000000000005 /* RemoteLicenseClientTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RemoteLicenseClientTests.swift; sourceTree = "<group>"; };
 		5F1CE0000000000000000006 /* MachineFingerprint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MachineFingerprint.swift; sourceTree = "<group>"; };
 		5F21C9DF2C6E94240091F72F /* ShortcutsWhenActiveSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutsWhenActiveSheet.swift; sourceTree = "<group>"; };
 		5F21C9E12C6E94410091F72F /* AdditionalControlsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdditionalControlsSheet.swift; sourceTree = "<group>"; };
@@ -1184,7 +1180,7 @@
 				5F1CE0000000000000000006 /* MachineFingerprint.swift */,
 				5F0A63012F82D97C00AE4C38 /* LicenseManager.swift */,
 				5F0A63022F82D97C00AE4C38 /* LicenseState.swift */,
-				5F1CE0000000000000000005 /* LicenseManagerTests.swift */,
+				5F1CE0000000000000000005 /* RemoteLicenseClientTests.swift */,
 			);
 			path = license;
 			sourceTree = "<group>";
@@ -1993,7 +1989,6 @@
 				5FA004000000000000000001 /* ProTransitionManagerTestable.swift */,
 				5FA004000000000000000002 /* ProTransitionTests.swift */,
 				A01920261019000000010001 /* ProPromptTestSupport.swift */,
-				A01920261019000000010000 /* ProPromptFlowTests.swift */,
 				5FA001000000000000000015 /* ProTransitionState.swift */,
 				5FA001000000000000000016 /* ProTransitionScheduler.swift */,
 				5FA001000000000000000002 /* Day1WelcomeLetterPopover.swift */,
@@ -2002,7 +1997,6 @@
 				5FA001000000000000000006 /* Day15HardGatePopover.swift */,
 				A11320261113000000000000 /* LateReminderExperiment.swift */,
 				A11320261113000000000001 /* LateReminderPopover.swift */,
-				A11320261113000000000002 /* LateReminderTests.swift */,
 				5FA001000000000000000008 /* Day35FinalWindow.swift */,
 			);
 			path = scheduling;
@@ -2357,7 +2351,6 @@
 				A01520261115000000000002 /* ProPromptHeader.swift in Sources */,
 				A01920261019000000020001 /* ProPromptTestSupport.swift in Sources */,
 				A02020261020000000000001 /* ProFeatureCopy.swift in Sources */,
-				A01920261019000000020000 /* ProPromptFlowTests.swift in Sources */,
 				A01920261019000000000006 /* Day15HardGatePopover.swift in Sources */,
 				A01920261019000000000005 /* ProPromptWindow.swift in Sources */,
 				A01920261019000000000004 /* ProPromptPopover.swift in Sources */,
@@ -2368,7 +2361,6 @@
 				A11420261114000000000004 /* StatusItemLifecycle.swift in Sources */,
 				A11420261114000000000005 /* StatusItemLifecycleTests.swift in Sources */,
 				A11320261113000000000011 /* LateReminderPopover.swift in Sources */,
-				A11320261113000000000012 /* LateReminderTests.swift in Sources */,
 				A01920261019000000000000 /* ProTransitionManager.swift in Sources */,
 				AA2026092800000000000005 /* PermissionCheckRetryTests.swift in Sources */,
 				5E2A571E000000000000A003 /* WindowState.swift in Sources */,
@@ -2413,7 +2405,7 @@
 				5F1CE0010000000000000006 /* LicenseAPI.swift in Sources */,
 				5F1CE0010000000000000008 /* LicenseManager.swift in Sources */,
 				5F1CE0010000000000000009 /* LicenseState.swift in Sources */,
-				5F1CE001000000000000000A /* LicenseManagerTests.swift in Sources */,
+				5F1CE001000000000000000A /* RemoteLicenseClientTests.swift in Sources */,
 				9066C13386D04FDEAE91C244 /* ExceptionEntry.swift in Sources */,
 				5FCEFA110000000000000001 /* PreferencesMigrations.swift in Sources */,
 				5FCEFA110000000000000021 /* PreferencesMigrationsTests.swift in Sources */,
