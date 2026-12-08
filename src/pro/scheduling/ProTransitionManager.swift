@@ -155,7 +155,6 @@ class ProTransitionManager {
         #if DEBUG
         if QaLifecycle.enabled { QaLifecycle.actions.append(String(describing: action)) }
         #endif
-        onAction?(action)
     }
 
     /// Pass-through accessors. The setters are what `QAMenu`'s Reset row writes, so they only look

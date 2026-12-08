@@ -294,17 +294,7 @@ class UpgradeTab {
         alert.accessoryView = container
     }
 
-    static func navigateToUpgradeTab(for feature: ProJourneyFeature? = nil) {
-        if let feature {
-            ProTransitionManager.shared.state.recordIntent(feature)
-            ProTransitionManager.shared.state.recordMessage()
-        }
-        App.showSettingsWindow()
-        SettingsWindow.shared?.showUpgradeView()
-        if let feature {
-            journey?.select(feature)
-        }
-    }
+    static func navigateToUpgradeTab(for feature: ProJourneyFeature? = nil) {}
 
     #if DEBUG
     /// Rebuilt, so the tab follows the history again instead of an earlier explicit selection.

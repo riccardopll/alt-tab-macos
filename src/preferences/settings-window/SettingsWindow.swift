@@ -533,7 +533,7 @@ class SettingsWindow: NSWindow {
             // too far in.
             sidebarScrollView.leadingAnchor.constraint(equalTo: parent.leadingAnchor),
             sidebarScrollView.trailingAnchor.constraint(equalTo: parent.trailingAnchor),
-            sidebarScrollView.bottomAnchor.constraint(equalTo: upgradeButton.topAnchor, constant: -10),
+            sidebarScrollView.bottomAnchor.constraint(equalTo: upgradeButton.topAnchor),
         ])
     }
 
@@ -541,6 +541,7 @@ class SettingsWindow: NSWindow {
         upgradeButton.target = self
         upgradeButton.action = #selector(upgradeButtonClicked)
         upgradeButton.translatesAutoresizingMaskIntoConstraints = false
+        upgradeButton.isHidden = true
         parent.addSubview(upgradeButton)
         // Align with the sidebar source-list highlight: the scroll view sits flush against the
         // sidebar edges and `.sourceList` adds its own ~10pt internal inset, so the highlight
@@ -549,7 +550,8 @@ class SettingsWindow: NSWindow {
         let inset = Self.sidebarHorizontalPadding
         NSLayoutConstraint.activate([
             upgradeButton.centerXAnchor.constraint(equalTo: parent.centerXAnchor),
-            upgradeButton.bottomAnchor.constraint(equalTo: quitButton.topAnchor, constant: -20),
+            upgradeButton.bottomAnchor.constraint(equalTo: quitButton.topAnchor, constant: -10),
+            upgradeButton.heightAnchor.constraint(equalToConstant: 0),
             upgradeButton.leadingAnchor.constraint(equalTo: parent.leadingAnchor, constant: inset),
             upgradeButton.trailingAnchor.constraint(equalTo: parent.trailingAnchor, constant: -inset),
         ])

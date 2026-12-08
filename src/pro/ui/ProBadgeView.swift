@@ -238,7 +238,7 @@ class ProBadgeView: NSView {
         let segmentWidth = segmentedControl.width(forSegment: segmentIndex)
         let glyphWidth = max(0, iconView.fittingSize.width - 2 * SegmentSymbol.margin)
         let textWidth = textLabel.fittingSize.width
-        let badgeWidth = badge.fittingSize.width
+        let badgeWidth = CGFloat(0)
         let availableWidth = segmentWidth - badgeWidth - 4 - 4 - 4 // leading pad, gap, trailing pad
         let spacing = SegmentSymbol.spacing(glyphWidth: glyphWidth, labelWidth: textWidth, availableWidth: availableWidth)
         let symbolWidth = spacing.before + glyphWidth + spacing.after + SegmentSymbol.appKitGap
@@ -293,8 +293,8 @@ class ProBadgeView: NSView {
         // Register the "Pro" tag with the search index if a section build is in progress —
         // mirrors what the post-construction walk in `SettingsWindow.collectSearchContent` does
         // when it spots a `ProBadgeView`, just without needing the walk to find it after.
-        SettingsSearchIndex.registerString(ProBadgeView.proLabel)
         translatesAutoresizingMaskIntoConstraints = false
+        isHidden = true
         wantsLayer = true
         layer?.cornerRadius = 4
         label.font = NSFont.systemFont(ofSize: 9, weight: .semibold)

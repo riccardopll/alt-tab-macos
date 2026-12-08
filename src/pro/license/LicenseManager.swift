@@ -25,7 +25,6 @@ class LicenseManager {
     }()
 
     static let trialDuration = 14
-    private static let revalidationInterval: TimeInterval = 30 * 24 * 60 * 60 // 30 days
     static let keychainKeyAccount = "licenseKey"
     static let keychainInstanceAccount = "instanceId"
     static let keychainVariantAccount = "variantId"
@@ -146,7 +145,6 @@ class LicenseManager {
 
     func initialize() {
         state = computeState()
-        scheduleAsyncRevalidationIfNeeded()
     }
 
     /// Trial `daysRemaining` is baked into the `state` enum, so it stays frozen until something
@@ -165,12 +163,7 @@ class LicenseManager {
         startTrialIfNeeded()
     }
 
-    private func startTrialIfNeeded() {
-        guard appIsUsable, !isMocked, defaults.object(forKey: "trialStartDate") == nil,
-              keychain.value(account: Self.keychainKeyAccount) == nil else { return }
-        defaults.set(clock.now.timeIntervalSince1970, forKey: "trialStartDate")
-        refreshState()
-    }
+    private func startTrialIfNeeded() {}
 
     var onActivationSucceeded: () -> Void = {}
 
@@ -253,27 +246,7 @@ class LicenseManager {
     }
 
     func computeState() -> LicenseState {
-        #if DEBUG
-        if hasMockedLicense { return mockedTrialStartDate.map(trialState) ?? state }
-        #endif
-        if keychain.value(account: Self.keychainKeyAccount) != nil {
-            let lastValidationResult = defaults.bool(forKey: "lastValidationResult")
-            guard lastValidationResult else { return .trialExpired }
-            if let variant = keychain.value(account: Self.keychainVariantAccount),
-               let maxVersion = Self.versionLimitedVariants[variant] {
-                let currentVersion = currentAppVersion()
-                if currentVersion.compare(maxVersion, options: .numeric) == .orderedDescending {
-                    return .proExpired
-                }
-            }
-            return .pro
-        }
-        return computeTrialState()
-    }
-
-    private func computeTrialState() -> LicenseState {
-        guard let start = trialStartDate else { return .trialNotStarted }
-        return trialState(start)
+        return .pro
     }
 
     private func trialState(_ trialStart: Date) -> LicenseState {
@@ -282,37 +255,9 @@ class LicenseManager {
         return .trial(daysRemaining: Self.trialDuration - daysSinceTrialStart)
     }
 
-    func scheduleAsyncRevalidationIfNeeded() {
-        let lastValidation = defaults.double(forKey: "lastValidation")
-        let elapsed = clock.now.timeIntervalSince1970 - lastValidation
-        guard elapsed >= Self.revalidationInterval else { return }
-        revalidateWithServer()
-    }
+    func scheduleAsyncRevalidationIfNeeded() {}
 
-    func revalidateWithServer() {
-        guard let licenseKey = keychain.value(account: Self.keychainKeyAccount),
-              let instanceId = keychain.value(account: Self.keychainInstanceAccount) else { return }
-        api.validate(licenseKey, instanceId: instanceId) { [weak self] result in
-            DispatchQueue.main.async {
-                guard let self else { return }
-                switch result {
-                case .success(let response):
-                    self.defaults.set(self.clock.now.timeIntervalSince1970, forKey: "lastValidation")
-                    self.defaults.set(response.valid, forKey: "lastValidationResult")
-                    if let variantId = response.variantId {
-                        self.keychain.setValue(variantId, account: Self.keychainVariantAccount)
-                    }
-                    if response.valid {
-                        self.state = self.computeState()
-                    } else {
-                        self.state = .trialExpired
-                    }
-                case .failure:
-                    break // network error: do nothing, try again next launch
-                }
-            }
-        }
-    }
+    func revalidateWithServer() {}
 
     #if DEBUG
     /// `day` is 1-based: day 1 is the day the trial started. The mocked trial then follows `clock` on
